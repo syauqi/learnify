@@ -1,46 +1,44 @@
 # Learnify
 
-Learnify is an e-learning website for Indonesian high schools (SMA/SMK, classes X, XI and XII). Teachers upload video lessons, and students watch them by class and subject. It was built in 2020 for remote learning during the pandemic.
-
-Bahasa Indonesia: lihat [ringkasan di bawah](#ringkasan-bahasa-indonesia).
+Learnify adalah website e-learning untuk SMA/SMK di Indonesia (kelas X, XI, dan XII). Guru mengupload video materi, lalu siswa menontonnya sesuai kelas dan mata pelajaran. Website ini dibuat pada tahun 2020 untuk pembelajaran jarak jauh di masa pandemi.
 
 ![learnify-preview](https://user-images.githubusercontent.com/46257169/173141000-0a2346bf-adbc-41cb-9699-e7ffff1cba8e.png)
 
 ## Status
 
-December 2026: kept online as a reference, not actively developed, and may be reworked later.
+Desember 2026: disimpan online sebagai referensi, tidak dikembangkan secara aktif, dan mungkin dikerjakan ulang nanti.
 
-The code is from 2020, with small updates in 2022. **Do not put it online as it is.** Access checks are missing in places, some database code is unsafe, and the framework version is old. Use it on your own computer to learn from.
+Kodenya dari tahun 2020, dengan sedikit update di tahun 2022. **Jangan dipasang di internet apa adanya.** Di beberapa bagian belum ada pengecekan akses, sebagian kode database-nya belum aman, dan versi framework-nya sudah lama. Pakai di komputer sendiri saja untuk belajar.
 
-## What it does
+## Fitur Tersedia
 
-The pages are in Indonesian.
+Tampilan website ini berbahasa Indonesia.
 
-- **Students** register, log in, choose a class and a subject, watch the lesson video, read the description and comment through Disqus.
-- **Teachers** log in and upload a video lesson (mp4 or mkv) with a description, for their own subject.
-- **Admins** see totals, manage students, teachers and lessons, and create teacher accounts.
-- **Subjects:** Matematika, IPA, Bahasa Indonesia, Bahasa Inggris and Pendidikan Agama Islam.
+- **Siswa** bisa daftar, login, memilih kelas dan mata pelajaran, menonton video materi, membaca deskripsinya, dan berkomentar lewat Disqus.
+- **Guru** bisa login dan mengupload video materi (mp4 atau mkv) beserta deskripsinya, untuk mata pelajaran yang diajarnya.
+- **Admin** bisa melihat jumlah data, mengatur data siswa, guru, dan materi, serta membuat akun guru.
+- **Mata pelajaran:** Matematika, IPA, Bahasa Indonesia, Bahasa Inggris, dan Pendidikan Agama Islam.
 
-There is no exam or quiz feature. Older descriptions of this project mentioned one, but it was never built.
+Tidak ada fitur ujian atau kuis. Deskripsi lama project ini pernah menyebutkannya, tapi fitur itu tidak pernah dibuat.
 
-## Built with
+## Dibuat Dengan
 
-- PHP with CodeIgniter 3.1.11 (included in the `system` folder, no Composer needed)
-- MySQL or MariaDB
-- Bootstrap 4 (4.1 to 4.4, depending on the page), jQuery 3.3.1 and SweetAlert2 9.10
-- Stisla 2.3.0 for the admin pages and the admin and teacher login pages, Metronic for the teacher dashboard, and a Colorlib template for the public and student pages
+- PHP dengan CodeIgniter 3.1.11 (sudah ada di folder `system`, tidak perlu Composer)
+- MySQL atau MariaDB
+- Bootstrap 4 (4.1 sampai 4.4, tergantung halamannya), jQuery 3.3.1, dan SweetAlert2 9.10
+- Stisla 2.3.0 untuk halaman admin serta halaman login admin dan guru, Metronic untuk dashboard guru, dan template Colorlib untuk halaman publik dan halaman siswa
 
-## Run it locally
+## Cara Menjalankan di Komputer Sendiri
 
-The code was written for PHP 7. The SQL file was exported with PHP 7.4 and MariaDB 10.4, so a XAMPP version with PHP 7.4 is the closest match. PHP 7.4 no longer gets security updates, so use it only on your own computer.
+Kodenya ditulis untuk PHP 7. File SQL-nya diekspor dengan PHP 7.4 dan MariaDB 10.4, jadi versi XAMPP yang paling cocok adalah yang memakai PHP 7.4. PHP 7.4 sudah tidak mendapat update keamanan, jadi pakai hanya di komputer sendiri.
 
-1. Open a terminal in your web server folder (`htdocs` in XAMPP) and clone the project. It is about 440 MB because sample videos and theme files are included.
+1. Buka terminal di folder web server kamu (`htdocs` di XAMPP), lalu clone project ini. Ukurannya sekitar 440 MB karena contoh video dan file tema ikut disertakan.
 
    ```bash
    git clone --depth 1 https://github.com/syauqi/learnify.git
    ```
 
-2. Start Apache and MySQL. Create a database named `learnify` and import `database/learnify.sql`. You can do this in phpMyAdmin or in a terminal (not PowerShell):
+2. Jalankan Apache dan MySQL. Buat database dengan nama `learnify`, lalu import `database/learnify.sql`. Kamu bisa melakukannya di phpMyAdmin atau di terminal (jangan pakai PowerShell):
 
    ```bash
    cd learnify
@@ -48,69 +46,55 @@ The code was written for PHP 7. The SQL file was exported with PHP 7.4 and Maria
    mysql -u root learnify < database/learnify.sql
    ```
 
-3. The default database login is user `root` with an empty password. If yours is different, change it in all three files:
+3. Login database bawaannya adalah user `root` dengan password kosong. Kalau punyamu berbeda, ubah di ketiga file ini:
 
    - `application/config/database.php`
    - `koneksi.php`
    - `application/views/admin/koneksi.php`
 
-4. Make sure Apache has `mod_rewrite` on and allows `.htaccess` files. XAMPP normally has both. Without them, every page except the home page gives a 404.
+4. Pastikan `mod_rewrite` di Apache aktif dan file `.htaccess` diizinkan. Di XAMPP biasanya keduanya sudah aktif. Tanpa itu, semua halaman selain beranda akan menampilkan error 404.
 
-5. To upload lessons, raise these two values in `php.ini` above the size of your videos, then restart Apache. On Linux and macOS, the web server also needs write access to `assets/materi_video`.
+5. Supaya bisa mengupload materi, naikkan dua nilai ini di `php.ini` sampai lebih besar dari ukuran video kamu, lalu restart Apache. Di Linux dan macOS, web server juga perlu izin tulis ke folder `assets/materi_video`.
 
    ```ini
    upload_max_filesize = 64M
    post_max_size = 64M
    ```
 
-6. Open `http://localhost/learnify/`. Keep the internet on, because many scripts and fonts load from a CDN.
+6. Buka `http://localhost/learnify/`. Pastikan internet tetap menyala, karena banyak script dan font yang dimuat dari CDN.
 
-### Accounts
+### Akun
 
-| Role    | Login page                                | How to get an account                                 |
-| ------- | ----------------------------------------- | ----------------------------------------------------- |
-| Student | "Masuk" on the home page                  | Register at `http://localhost/learnify/user/registration` |
-| Admin   | `http://localhost/learnify/welcome/admin` | Use the sample row in the `admin` table               |
-| Teacher | `http://localhost/learnify/welcome/guru`  | An admin adds it under "Tambah Data Guru"             |
+| Role  | Halaman login                             | Cara mendapatkan akun                                     |
+| ----- | ----------------------------------------- | --------------------------------------------------------- |
+| Siswa | "Masuk" di halaman beranda                | Daftar di `http://localhost/learnify/user/registration`   |
+| Admin | `http://localhost/learnify/welcome/admin` | Pakai baris contoh di tabel `admin`                       |
+| Guru  | `http://localhost/learnify/welcome/guru`  | Ditambahkan oleh admin lewat menu "Tambah Data Guru"      |
 
-The sample accounts are in the SQL file, and their passwords must be changed. Passwords are stored as hashes, so make a new hash first:
+Akun contoh ada di file SQL, dan password-nya harus diganti. Password disimpan dalam bentuk hash, jadi buat hash baru dulu (ganti `your-new-password` dengan password pilihanmu):
 
 ```bash
 php -r "echo password_hash('your-new-password', PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
-On Windows with XAMPP, use `C:\xampp\php\php.exe` if the `php` command is not found. Then paste the result into the `password` column of the account in phpMyAdmin.
+Di Windows dengan XAMPP, pakai `C:\xampp\php\php.exe` kalau perintah `php` tidak ditemukan. Setelah itu, paste hasilnya ke kolom `password` milik akun tersebut di phpMyAdmin.
 
-## Known limits
+## Keterbatasan
 
-- PHP 8.2 and newer can show "deprecated" messages, because this CodeIgniter version is from 2019.
-- New accounts are active right away. The email verification code is switched off, and there is no password reset.
-- If a video upload fails, the form does not explain why. Check the `php.ini` values first.
-- Use a teacher number (NIP) of 4 to 9 digits. A full 18 digit NIP does not fit in the database column.
-- Comments go to the Disqus forum named in `application/config/disqus.php`. Change `disqus_shortname` to your own.
-- There are no automated tests.
+- PHP 8.2 ke atas bisa menampilkan pesan "deprecated", karena versi CodeIgniter ini dari tahun 2019.
+- Akun baru langsung aktif. Verifikasi email dimatikan di kodenya, dan tidak ada fitur reset password.
+- Kalau upload video gagal, form-nya tidak menjelaskan penyebabnya. Cek dulu nilai di `php.ini`.
+- Isi NIP guru dengan 4 sampai 9 digit. NIP lengkap 18 digit tidak muat di kolom database.
+- Komentar masuk ke forum Disqus yang tertulis di `application/config/disqus.php`. Ganti `disqus_shortname` dengan milikmu sendiri.
+- Tidak ada automated test.
 
-## Credits
+## Kredit
 
-- Made by [Syauqizaidan Khairan Khalaf](https://github.com/syauqi).
-- Contributors: [arsandev](https://github.com/arsandev), [msazzuhair](https://github.com/msazzuhair), [nanto88](https://github.com/nanto88) and [tegarsantosa](https://github.com/tegarsantosa).
-- Themes: [Stisla](https://github.com/stisla/stisla) by Muhamad Nauval Azhar, Metronic by [Keenthemes](https://keenthemes.com), and a [Colorlib](https://colorlib.com) template (CC BY 3.0) with styles by Rocky Ahmed.
-- If this project helped you, you can support the author on [Trakteer](https://trakteer.id/syaufy).
+- Dibuat oleh [Syauqizaidan Khairan Khalaf](https://github.com/syauqi).
+- Kontributor: [arsandev](https://github.com/arsandev), [msazzuhair](https://github.com/msazzuhair), [nanto88](https://github.com/nanto88), dan [tegarsantosa](https://github.com/tegarsantosa).
+- Tema: [Stisla](https://github.com/stisla/stisla) oleh Muhamad Nauval Azhar, Metronic oleh [Keenthemes](https://keenthemes.com), dan template [Colorlib](https://colorlib.com) (CC BY 3.0) dengan style dari Rocky Ahmed.
+- Kalau project ini membantu kamu, kamu bisa mendukung saya di [Trakteer](https://trakteer.id/syaufy).
 
-## License
+## Lisensi
 
-The [MIT licence](LICENSE) covers the author's own code. The bundled themes, images, videos and libraries keep their own licences. Metronic is a commercial theme, so check its licence before you reuse those files.
-
-## Ringkasan (Bahasa Indonesia)
-
-Learnify adalah website e-learning untuk SMA/SMK kelas X, XI dan XII. Guru mengunggah video materi, siswa menonton sesuai kelas dan mata pelajaran, dan admin mengelola data siswa, guru dan materi. Fitur ujian tidak ada.
-
-**Status (Desember 2026):** disimpan sebagai referensi, tidak dikembangkan secara aktif, dan mungkin dikerjakan ulang nanti. Jangan dipasang di internet apa adanya, karena keamanannya belum cukup.
-
-Cara menjalankan:
-
-1. Pasang XAMPP dengan PHP 7.4, lalu clone project ini ke folder `htdocs` (sekitar 440 MB).
-2. Buat database `learnify`, lalu import `database/learnify.sql` lewat phpMyAdmin.
-3. Jika user atau password MySQL kamu berbeda, ubah di tiga file pada langkah 3 di atas.
-4. Untuk mengunggah video, naikkan `upload_max_filesize` dan `post_max_size` di `php.ini`, lalu restart Apache.
-5. Buka `http://localhost/learnify/` dan daftar sebagai siswa. Akun contoh ada di file SQL, dan password-nya harus diganti (lihat bagian Accounts).
+[Lisensi MIT](LICENSE) berlaku untuk kode yang saya tulis sendiri. Tema, gambar, video, dan library yang disertakan tetap mengikuti lisensinya masing-masing. Metronic adalah tema komersial, jadi cek dulu lisensinya sebelum kamu memakai ulang file-file tersebut.
